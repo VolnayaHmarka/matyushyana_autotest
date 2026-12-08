@@ -3,5 +3,10 @@
   "download_dir": "downloads",
   "file_for_upload": "test_file.txt",
   "source_dir": "tests/resources",
-  "login_success_message": "Welcome to the Secure Area. When you are done click logout below."
+  "login_success_message": "Welcome to the Secure Area. When you are done click logout below.",
+  "download_pdf_search_query": "Albert Einstein",
+  "page_information_search_query": "Bengal tiger",
+  "information_page_title_template": "Information for \"{}\"",
+  "search_language_query": "Gabriel García Márquez",
+  "search_language_code": "es"
 }

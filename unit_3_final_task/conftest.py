@@ -79,7 +79,7 @@ def test_config(request) -> Dict[str, str]:
     config_file = request.config.getoption("--config")
     config_path = PROJECT_ROOT_DIR.joinpath(config_file).resolve()
     try:
-        with open(config_path, "r") as file:
+        with open(config_path, "r", encoding="utf-8") as file:
             data = json.load(file)
     except FileNotFoundError:
         raise Exception(f"Configuration file not found at: {config_path}")

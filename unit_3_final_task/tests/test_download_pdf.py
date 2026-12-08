@@ -1,8 +1,12 @@
 from pathlib import Path
+from typing import Dict
+
 import pytest
+
 from configs.settings import WIKIPEDIA_URL
 from framework.ui.browser.browser import Browser
 from framework.utils import file_utils
+from framework.utils.config_parser import get_config_value
 from pages.wikipedia_pages.wikipedia_main_page import WikipediaMainPage
 from pages.wikipedia_pages.article_page import ArticlePage
 from pages.wikipedia_pages.download_as_pdf_page import DownloadAsPdfPage
@@ -13,14 +17,16 @@ class TestDownloadPdf:
 
     @pytest.mark.download_pdf
     @pytest.mark.usefixtures("cleanup_download_dir")
-    def test_download_pdf(self, browser: Browser, download_dir: Path):
+    def test_download_pdf(self, browser: Browser, download_dir: Path, test_config: Dict[str, str]):
+        search_query = get_config_value(test_config, "download_pdf_search_query", required=True)
+
         browser.open_url(WIKIPEDIA_URL)
 
         main_page = WikipediaMainPage(browser.page)
         main_page.wait_for_page_to_load()
         assert main_page.is_page_open() is True
 
-        main_page.search(SEARCH_REQUEST_TEXT)
+        main_page.search(search_query)
 
         article_page = ArticlePage(browser.page)
         article_page.wait_for_page_to_load()
