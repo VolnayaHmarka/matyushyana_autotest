@@ -1,3 +1,4 @@
+import allure
 from dataclasses import replace
 
 import pytest
@@ -11,9 +12,13 @@ from pages.sign_up_form import SignUpForm
 FIRST_CARD_INDICATOR = "1 / 4"
 SECOND_CARD_INDICATOR = "2 / 4"
 
-
+@allure.epic("Registration form")
+@allure.feature("Card 1 - Credentials")
 @pytest.mark.unit_4
 class TestCardOneCredentials:
+
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.description("Verify that Card 1 accepts a valid password meeting the security policy\nand allows the user to proceed to Card 2.")
     def test_check_password_policy_compliance(
         self,
         browser: Browser,
@@ -34,6 +39,8 @@ class TestCardOneCredentials:
         assert interests_form.is_interests_title_displayed(), "Interests card should be displayed"
         assert interests_form.get_page_indicator_text() == SECOND_CARD_INDICATOR
 
+    @allure.severity(allure.severity_level.NORMAL)
+    @allure.description("Verify that Card 1 accepts all 10 supported email domain extensions\nand allows proceeding to Card 2 for each valid combination.")
     def test_check_email_domain_extensions(
         self,
         browser: Browser,
@@ -58,6 +65,7 @@ class TestCardOneCredentials:
             assert interests_form.get_page_indicator_text() == SECOND_CARD_INDICATOR
 
     @staticmethod
+    @allure.description("Fill credentials on Card 1")
     def _fill_credentials(sign_up_form: SignUpForm, creds: RegistrationCreds) -> None:
         sign_up_form.type_password(creds.password)
         sign_up_form.type_email(creds.email_name)

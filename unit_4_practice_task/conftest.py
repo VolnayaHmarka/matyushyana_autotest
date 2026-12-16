@@ -7,6 +7,8 @@ from typing import Dict
 import pytest
 from playwright.sync_api import Playwright, sync_playwright
 
+import allure
+
 from configs.settings import DEFAULT_CONFIGURATION_FILE
 from framework.logger import logger
 from framework.ui.browser.browser import Browser
@@ -154,3 +156,40 @@ def second_card_creds(email_data: dict) -> RegistrationCreds:
         password=email_data["second_password"],
         domain_extension=email_data["default_domain_extension"],
     )
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    rep = outcome.get_result()
+
+    # Only capture when the test body ("call") fails
+    if rep.when == "call" and rep.failed:
+        custom_browser = item.funcargs.get("browser")
+
+        if custom_browser is not None and hasattr(custom_browser, "page"):
+            page = custom_browser.page
+
+            # 1. Capture screenshot and attach to Allure
+            try:
+                screenshot = page.screenshot(full_page=True)
+                allure.attach(
+                    screenshot,
+                    name="Screenshot on Failure",
+                    attachment_type=allure.attachment_type.PNG,
+                )
+            except Exception as e:
+                logging.error(f"Failed to capture screenshot on failure: {e}")
+
+            # 2. Capture page source (DOM) and attach to Allure
+            try:
+                page_source = page.content()
+                allure.attach(
+                    page_source,
+                    name="Page Source (DOM) on Failure",
+                    attachment_type=allure.attachment_type.HTML,
+                )
+            except Exception as e:
+                logging.error(f"Failed to capture page source on failure: {e}")
+
+

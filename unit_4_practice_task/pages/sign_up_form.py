@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from framework.ui.elements.button import Button
@@ -33,25 +34,32 @@ class SignUpForm(BasePage):
         )
         self._page_indicator = Label(page, "div.page-indicator", "Page indicator")
 
+    @allure.step("Enter password: {password}")
     def type_password(self, password: str) -> None:
         self._password_input.type_text_with_clear(password)
 
+    @allure.step("Enter email: {email}")
     def type_email(self, email: str) -> None:
         self._email_input.type_text_with_clear(email)
 
+    @allure.step("Enter domain: {domain}")
     def type_domain(self, domain: str) -> None:
         self._domain_input.type_text_with_clear(domain)
 
+    @allure.step("Select domain: {domain}")
     def select_domain(self, domain: str) -> None:
         self._domain_dropdown_opener.click()
         self._domain_dropdown_item(domain).click()
 
+    @allure.step("Uncheck 'I do not accept the Terms & Conditions'")
     def accept_terms_conditions(self) -> None:
         self._accept_terms_checkbox.click()
 
+    @allure.step("Click the Next button")
     def click_next_button(self) -> None:
         self._next_button.click()
 
+    @allure.step("Check Card 2 (avatar and interests) is opened; page indicator shows '2 / 4'")
     def get_page_indicator_text(self) -> str:
         return self._page_indicator.get_text()
 

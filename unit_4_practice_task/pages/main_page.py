@@ -1,4 +1,6 @@
-from playwright.sync_api import Page
+import allure
+
+from playwright.sync_api import Page, Locator
 
 from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
@@ -18,5 +20,9 @@ class MainPage(BasePage):
 
         self._timer_label = Label(page, "div.timer--white", "Timer label")
 
+    @allure.step("Get current session timer text")
     def get_timer_text(self) -> str:
         return self._timer_label.get_text()
+
+    def timer_locator(self):
+        return self._timer_label.locator

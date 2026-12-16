@@ -1,0 +1,9 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Verify that the session timer in the header starts at 00:00:00
+upon opening the game page and increments accurately every second.","1896","test_check_timer_initial_value","tests","2026-12-12","failed","2026-12-12","TestSessionTimer","test_session_timer","",""
+"Verify that the cookies consent banner appears on a fresh session
+and closes permanently after clicking 'Not really, no'.","12776","test_dismiss_cookies_banner","tests","2026-12-12","broken","2026-12-12","TestCookiesPolicy","test_cookies_policy","",""
+"Verify that Card 1 accepts a valid password meeting the security policy
+and allows the user to proceed to Card 2.","11325","test_check_password_policy_compliance","tests","2026-12-12","failed","2026-12-12","TestCardOneCredentials","test_card_one_credentials","",""
+"Verify that Card 1 accepts all 10 supported email domain extensions
+and allows proceeding to Card 2 for each valid combination.","5310","test_check_email_domain_extensions","tests","2026-12-12","passed","2026-12-12","TestCardOneCredentials","test_card_one_credentials","",""

@@ -1,3 +1,5 @@
+import allure
+
 from playwright.sync_api import Page
 
 from framework.ui.elements.button import Button
@@ -15,5 +17,6 @@ class CookiesForm(BasePage):
             "Accept cookies button",
         )
 
+    @allure.step("Click 'Not really, no' button on the cookies banner")
     def click_accept_cookies_button(self) -> None:
         self._accept_cookies_button.click()

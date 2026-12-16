@@ -18,5 +18,7 @@ downloads/
 *.png
 # Test resources are part of the repo and must not be swept up by the *.png rule above
 !tests/resources/*.png
+!evidence/*.png
+tests/all-allure-results/allure-results-1/
 tests/allure-results/
 allure-report/
